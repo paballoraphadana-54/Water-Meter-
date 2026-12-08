@@ -2,7 +2,10 @@ import express from "express";
 import cors from "cors";
 import pg from "pg";
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
 const app = express();
 app.use(cors(), express.json());
 const INTERVAL = 10;
